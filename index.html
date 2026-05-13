@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern library management system for managing books, members, and transactions efficiently.">
+    <title>LibraVault — Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="material-icons-round logo-icon">auto_stories</span>
+                <div class="logo-text">
+                    <h1>LibraVault</h1>
+                    <span class="logo-subtitle">Library System</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <span class="material-icons-round">dashboard</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="books" id="nav-books">
+                <span class="material-icons-round">menu_book</span>
+                <span class="nav-label">Books</span>
+            </a>
+            <a href="#" class="nav-item" data-page="members" id="nav-members">
+                <span class="material-icons-round">groups</span>
+                <span class="nav-label">Members</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+                <span class="material-icons-round">swap_horiz</span>
+                <span class="nav-label">Transactions</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span class="material-icons-round">person</span>
+                </div>
+                <div class="user-details">
+                    <span class="user-name">Admin</span>
+                    <span class="user-role">Librarian</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menu-toggle">
+                <span class="material-icons-round">menu</span>
+            </button>
+            <div class="search-bar" id="global-search-bar">
+                <span class="material-icons-round">search</span>
+                <input type="text" placeholder="Search books, members..." id="global-search" autocomplete="off">
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="notification-btn" title="Notifications">
+                    <span class="material-icons-round">notifications</span>
+                    <span class="badge" id="notification-badge">3</span>
+                </button>
+                <div class="datetime" id="datetime-display"></div>
+            </div>
+        </header>
+
+        <!-- Pages -->
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-subtitle">Welcome back! Here's your library overview.</p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-total-books">
+                    <div class="stat-icon" style="--accent: #6366f1;">
+                        <span class="material-icons-round">menu_book</span>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-books-count">0</span>
+                        <span class="stat-label">Total Books</span>
+                    </div>
+                    <div class="stat-trend up">
+                        <span class="material-icons-round">trending_up</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-total-members">
+                    <div class="stat-icon" style="--accent: #8b5cf6;">
+                        <span class="material-icons-round">groups</span>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-members-count">0</span>
+                        <span class="stat-label">Active Members</span>
+                    </div>
+                    <div class="stat-trend up">
+                        <span class="material-icons-round">trending_up</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-issued-books">
+                    <div class="stat-icon" style="--accent: #ec4899;">
+                        <span class="material-icons-round">bookmark_added</span>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-issued-count">0</span>
+                        <span class="stat-label">Books Issued</span>
+                    </div>
+                    <div class="stat-trend neutral">
+                        <span class="material-icons-round">trending_flat</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-overdue-books">
+                    <div class="stat-icon" style="--accent: #f43f5e;">
+                        <span class="material-icons-round">warning</span>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-overdue-count">0</span>
+                        <span class="stat-label">Overdue</span>
+                    </div>
+                    <div class="stat-trend down">
+                        <span class="material-icons-round">trending_down</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card recent-activity-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">history</span> Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list" id="recent-activity">
+                            <div class="empty-state mini">
+                                <span class="material-icons-round">inbox</span>
+                                <p>No recent activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card popular-books-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">local_fire_department</span> Popular Books</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="popular-list" id="popular-books">
+                            <div class="empty-state mini">
+                                <span class="material-icons-round">inbox</span>
+                                <p>No books yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card genre-chart-card">
+                    <div class="card-header">
+                        <h3><span class="material-icons-round">donut_small</span> Books by Genre</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="genre-bars" id="genre-chart">
+                            <div class="empty-state mini">
+                                <span class="material-icons-round">inbox</span>
+                                <p>Add books to see genres</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Page -->
+        <section class="page" id="page-books">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Books Collection</h2>
+                    <p class="page-subtitle">Manage your entire book catalog</p>
+                </div>
+                <button class="btn btn-primary" id="add-book-btn">
+                    <span class="material-icons-round">add</span>
+                    Add Book
+                </button>
+            </div>
+            <div class="filter-bar">
+                <div class="search-bar inline">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" placeholder="Search by title, author, ISBN..." id="book-search">
+                </div>
+                <div class="filter-group">
+                    <select id="genre-filter" class="filter-select">
+                        <option value="">All Genres</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Literature">Literature</option>
+                        <option value="Philosophy">Philosophy</option>
+                        <option value="Biography">Biography</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Self-Help">Self-Help</option>
+                    </select>
+                    <select id="availability-filter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="issued">Issued</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="books-table">
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Genre</th>
+                            <th>Copies</th>
+                            <th>Available</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-tbody">
+                    </tbody>
+                </table>
+                <div class="empty-state" id="books-empty">
+                    <span class="material-icons-round">library_books</span>
+                    <h3>No Books Found</h3>
+                    <p>Start building your library by adding your first book.</p>
+                    <button class="btn btn-primary" id="add-first-book-btn">
+                        <span class="material-icons-round">add</span>
+                        Add First Book
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members Page -->
+        <section class="page" id="page-members">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Members</h2>
+                    <p class="page-subtitle">Manage library memberships</p>
+                </div>
+                <button class="btn btn-primary" id="add-member-btn">
+                    <span class="material-icons-round">person_add</span>
+                    Add Member
+                </button>
+            </div>
+            <div class="filter-bar">
+                <div class="search-bar inline">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" placeholder="Search by name, email, ID..." id="member-search">
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="members-table">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Membership</th>
+                            <th>Books Issued</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-tbody">
+                    </tbody>
+                </table>
+                <div class="empty-state" id="members-empty">
+                    <span class="material-icons-round">group_add</span>
+                    <h3>No Members Found</h3>
+                    <p>Register your first library member to get started.</p>
+                    <button class="btn btn-primary" id="add-first-member-btn">
+                        <span class="material-icons-round">person_add</span>
+                        Add First Member
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Page -->
+        <section class="page" id="page-transactions">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Transactions</h2>
+                    <p class="page-subtitle">Track book issues and returns</p>
+                </div>
+                <button class="btn btn-primary" id="issue-book-btn">
+                    <span class="material-icons-round">book</span>
+                    Issue Book
+                </button>
+            </div>
+            <div class="filter-bar">
+                <div class="search-bar inline">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" placeholder="Search transactions..." id="transaction-search">
+                </div>
+                <div class="filter-group">
+                    <select id="transaction-filter" class="filter-select">
+                        <option value="">All Transactions</option>
+                        <option value="issued">Currently Issued</option>
+                        <option value="returned">Returned</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Book</th>
+                            <th>Member</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                    </tbody>
+                </table>
+                <div class="empty-state" id="transactions-empty">
+                    <span class="material-icons-round">swap_horiz</span>
+                    <h3>No Transactions Found</h3>
+                    <p>Issue a book to a member to create your first transaction.</p>
+                    <button class="btn btn-primary" id="issue-first-book-btn">
+                        <span class="material-icons-round">book</span>
+                        Issue First Book
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="icon-btn" id="modal-close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
